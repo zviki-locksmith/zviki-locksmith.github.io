@@ -45,6 +45,7 @@
   --disp:'Frank','Frank Ruhl Libre',Georgia,serif;
   --gutter:clamp(1.1rem,5vw,2rem);
   --max:680px;
+  --wide:1180px;        /* desktop frame: header, footer, home grid, areas grid */
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -166,6 +167,36 @@ p:last-child{margin-bottom:0}
 @media(min-width:620px){
   .cta .btn{flex:0 1 auto;padding-inline:1.6rem}
   .who img{width:124px;height:122px}
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PANEL — the one treatment for a block that stands apart from the
+   text around it (the phone-first block on the home page, "not right
+   now" on the areas page). A short brass rule on a hairline, no fill,
+   square corners. It replaced a rounded card with a coloured side
+   stripe, which is the stock template card and read as one.
+   ═══════════════════════════════════════════════════════════════════ */
+.first,.no{position:relative;border-top:1px solid var(--line);padding-top:1.1rem}
+.first::before,.no::before{content:'';position:absolute;top:-1px;inset-inline-start:0;
+                           width:56px;height:2px;background:var(--brass)}
+/* "Not right now" is the quieter block: same shape, neutral rule. */
+.no::before{background:var(--dim)}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DESKTOP FRAME (1000px and up). On a wide screen the 680px column
+   left two empty bands either side. The header, footer and the pages
+   that lay out in columns (home, areas: their own grid) widen to 1180px.
+   The text-only pages keep the centred 680px column, so lines never get
+   too long to read.
+   ═══════════════════════════════════════════════════════════════════ */
+@media(min-width:1000px){
+  .wrap{max-width:var(--wide)}
+  .wrap.page{max-width:var(--max)}
+  .a11y p{max-width:75ch}
+  /* All five page cards in one row instead of a 2-column stack. */
+  .more{grid-template-columns:repeat(5,1fr)}
+  /* narrower cards: keep the description clear of the arrow */
+  .more a{padding-inline-end:2.3rem}
 }
 
 /* ═══════════════════════════════════════════════════════════════════

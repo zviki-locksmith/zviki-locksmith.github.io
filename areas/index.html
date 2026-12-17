@@ -99,9 +99,24 @@
    WhatsApp lives in the fixed bar; a second link per city pushed the first
    screen past the eight-clickable limit. */
 .go a{display:inline-flex;align-items:center;min-height:44px}
-.no{background:var(--ink-2);border-right:3px solid var(--line);border-radius:4px;
-    padding:.9rem 1rem;margin-top:1.8rem;scroll-margin-top:1rem}
+.no{margin-top:1.8rem;scroll-margin-top:1rem}
 .no h2{margin-top:0;font-size:1.15rem}
+/* ═══ DESKTOP (1000px and up): the city blocks become a three-column grid,
+       so all seven cities fit in about one screen instead of a long scroll.
+       The intro, the base city, "not right now" and the back link keep the
+       full row; the base city leads because it is where he starts from. ═══ */
+@media(min-width:1000px){
+  main.wrap.page{max-width:var(--wide);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(2rem,4vw,3.5rem)}
+  .page>*{grid-column:1/-1;max-width:var(--max)}
+  .page>.city{grid-column:auto;max-width:none}
+  /* a size down so the longest name (Kiryat Motzkin) stays on one line in a third */
+  .page>.city h2{font-size:1.4rem}
+  .page>#kiryat-shmuel{grid-column:1/-1;max-width:var(--max)}
+}
+/* The grid puts four city blocks in the first desktop screen. Their call links
+   are one action (the same number) repeated per city, so they share
+   data-group="city-call" and count as one control in the first-screen
+   tap-target check, the same way the city shortcuts do. */
 </style>
 </head>
 <body>
@@ -141,49 +156,49 @@
   <h2>מנעולן בקריית שמואל<span class="tag">הבסיס שלי</span></h2>
   <p>פה הבסיס שלי. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <section class="city" id="kiryat-yam" data-sid="kiryat-yam" data-title="קריית ים">
   <h2>מנעולן בקריית ים</h2>
   <p>אני מגיע לקריית ים. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <section class="city" id="kiryat-motzkin" data-sid="kiryat-motzkin" data-title="קריית מוצקין">
   <h2>מנעולן בקריית מוצקין</h2>
   <p>אני מגיע לקריית מוצקין. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <section class="city" id="kiryat-haim" data-sid="kiryat-haim" data-title="קריית חיים">
   <h2>מנעולן בקריית חיים</h2>
   <p>אני מגיע לקריית חיים. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <section class="city" id="kiryat-ata" data-sid="kiryat-ata" data-title="קריית אתא">
   <h2>מנעולן בקריית אתא</h2>
   <p>אני מגיע לקריית אתא. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <section class="city" id="kiryat-bialik" data-sid="kiryat-bialik" data-title="קריית ביאליק">
   <h2>מנעולן בקריית ביאליק</h2>
   <p>אני מגיע לקריית ביאליק. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <section class="city" id="haifa" data-sid="haifa" data-title="חיפה">
   <h2>מנעולן בחיפה</h2>
   <p>אני מגיע לחיפה. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
-  <p class="go"><a class="brass" href="tel:+972556657708">להתקשר 055-665-7708</a></p>
+  <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
 </section>
 
 <!-- Saying where he does NOT go saves a wasted call on both sides.

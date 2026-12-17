@@ -74,14 +74,50 @@
 /* ── hero: the cylinder is drawn in CSS, so it costs no request and no
       decode. Mirrored from the Hebrew page: it sits on the side opposite the text. ── */
 .hero{position:relative;overflow:hidden;padding-block:clamp(2.4rem,9vw,4rem) clamp(2rem,7vw,3rem);
-      background:radial-gradient(160px 160px at 12% 18%,rgba(201,162,39,.16),transparent 70%),
-                 linear-gradient(#191A1E,#131417)}
+      background:linear-gradient(#191A1E,#131417)}
+/* ── the cylinder, seen from the front: housing ring, the plug with its
+      keyway, and below it a cut-away of the five pins. That cut-away is the
+      textbook picture of how a pin lock opens, so the object explains the
+      trade without a word.
+      The one motion on the page: on load the pins settle onto the shear
+      line (the brass hairline), then the plug turns a quarter. Once, about
+      1.2s, transform only, on the object and never on text. The resting
+      state IS the final frame, so with reduced motion (base.css switches
+      every animation off) or without CSS animation the lock simply shows
+      open. ── */
 .cyl{position:absolute;top:8%;right:-64px;width:190px;height:190px;border-radius:50%;
      background:conic-gradient(from 210deg,#3A3C42,#8C8779,#3A3C42,#22242A,#3A3C42);
      box-shadow:inset 0 0 0 11px #1B1D21,inset 0 0 30px rgba(0,0,0,.8);
      opacity:.62;pointer-events:none}
-.cyl::after{content:'';position:absolute;inset:62px 78px 44px 78px;
-            border-radius:16px 16px 3px 3px;background:#101114}
+.plug{position:absolute;inset:23%;border-radius:50%;transform:rotate(90deg);
+      background:conic-gradient(from 30deg,#2A2C31,#6F6A5E,#2A2C31,#1C1E22,#2A2C31);
+      box-shadow:0 0 0 2px #101114,inset 0 0 14px rgba(0,0,0,.7);
+      animation:plug-turn .5s cubic-bezier(.5,0,.2,1) .8s both}
+.plug::after{content:'';position:absolute;inset:20% 44%;border-radius:3px;background:#0E0F12}
+.pins{position:absolute;top:91%;left:30%;width:40%;height:48%;overflow:hidden;
+      background:#101114;border:6px solid #3A3C42;border-top:0;border-radius:0 0 40% 40%/0 0 18% 18%;
+      display:flex;justify-content:space-evenly;align-items:flex-end}
+/* The shear line: where the plug meets the housing. A pin lock opens only
+   when the gap in every pin sits exactly on it. */
+.pins::before{content:'';position:absolute;inset-inline:0;top:52%;height:1px;
+              background:rgba(201,162,39,.7);z-index:1}
+/* Each pin is two pins: a driver on top and a key pin below, with the gap
+   between them 42% down (which lands on the shear line at rest). */
+.pins i{width:10%;height:83%;border-radius:2px 2px 0 0;
+        background:linear-gradient(#9A9486,#6E6A60 42%,#101114 42%,#101114 calc(42% + 3px),#8C8779 calc(42% + 3px),#55524A);
+        animation:pin-settle .6s cubic-bezier(.3,.7,.2,1) both}
+/* Each pin starts at its own height, the way a wrong key leaves them. */
+.pins i:nth-child(1){--o:-30%;animation-delay:.15s}
+.pins i:nth-child(2){--o:22%;animation-delay:.2s}
+.pins i:nth-child(3){--o:-14%;animation-delay:.25s}
+.pins i:nth-child(4){--o:30%;animation-delay:.3s}
+.pins i:nth-child(5){--o:-24%;animation-delay:.35s}
+@keyframes pin-settle{from{transform:translateY(var(--o))}}
+@keyframes plug-turn{from{transform:rotate(0)}}
+/* On a phone the cylinder sits half off-screen behind the text, and the pin
+   cut-away would hang behind the buttons. There it is the plug turn alone;
+   the pins are drawn from 1000px up, where the object has its own column. */
+@media(max-width:999px){.pins{display:none}}
 /* Only the content wrapper is lifted above the cylinder (see the Hebrew page for why). */
 .hero>.wrap{position:relative;z-index:1}
 .kick{font-size:.8rem;color:var(--brass);font-weight:700;margin-bottom:1rem}
@@ -91,8 +127,7 @@ h1{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,9vw,2.9rem);
 .lead{color:var(--dim);max-width:34ch;font-size:1.04rem}
 
 /* ── the call-first panel ── */
-.first{background:var(--ink-2);border-inline-start:3px solid var(--brass);
-       padding:1.15rem 1.15rem 1.2rem;border-radius:4px;margin-top:1.3rem}
+.first{margin-top:1.6rem}
 .first h2{font-size:1.15rem;margin-bottom:.5rem}
 
 /* ── who ── */
@@ -117,6 +152,34 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:'+';color:var(--brass);font-size:1.3rem;line-height:1;flex-shrink:0}
 details[open] summary::after{content:'–'}
 details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
+/* ═══ DESKTOP (1000px and up): two columns. The page sits on a 4-track grid:
+       two flexible outer bands and two content columns that line up with the
+       header. The hero puts the text and buttons in the first column (the
+       right in Hebrew, the left in English) and the cylinder in the second;
+       the sections below pair up two by two, and the FAQ keeps its title in
+       the first column and the questions in the second. Below 1000px none of
+       this applies and the page is the single phone column. ═══ */
+@media(min-width:1000px){
+  main{--gap:clamp(2.5rem,5vw,4.5rem);
+       --cols:1fr repeat(2,minmax(0,calc((var(--wide) - 2*var(--gutter) - var(--gap))/2))) 1fr;
+       display:grid;grid-template-columns:var(--cols);column-gap:var(--gap)}
+  .hero{grid-column:1/-1;display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);
+        align-items:center;padding-block:4.5rem 4rem}
+  .hero>.wrap{grid-column:2;grid-row:1;max-width:none;margin:0;padding:0}
+  h1{font-size:3.4rem}
+  /* The object moves out from behind the text into its own column, at full
+     strength. The bottom margin balances the pin cut-away hanging below the
+     circle, so the whole object sits centred against the text. */
+  .cyl{position:relative;top:auto;right:auto;grid-column:3;grid-row:1;justify-self:center;
+       width:300px;height:300px;opacity:1;margin-bottom:140px}
+  main>.sec{max-width:none;margin:0;padding-inline:0}
+  [data-sid="who"],[data-sid="services"]{grid-column:2}
+  [data-sid="hours"],[data-sid="warranty"]{grid-column:3}
+  [data-sid="faq"]{grid-column:2/4;display:grid;grid-template-columns:1fr 1fr;
+                   column-gap:var(--gap);grid-auto-flow:dense;align-items:start}
+  [data-sid="faq"]>.lbl,[data-sid="faq"]>h2{grid-column:1}
+  [data-sid="faq"]>details{grid-column:2}
+}
 </style>
 </head>
 <body>
@@ -132,7 +195,7 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
 
 <!-- ══ HERO ══ -->
 <section class="hero" data-sid="hero" data-title="פתיח: הדלת נעולה, אני בדרך">
-  <div class="cyl" aria-hidden="true"></div>
+  <div class="cyl" aria-hidden="true"><span class="plug"></span><span class="pins"><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="wrap">
     <p class="kick"><a href="/en/areas/">The Krayot and Haifa</a></p>
     <h1>The door is locked.<br>I'm on my way.</h1>
