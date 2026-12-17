@@ -2,6 +2,12 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- Security policy as meta tags, because GitHub Pages cannot send response headers.
+     It sits at the top of <head> so it already covers the Google Analytics tag below.
+     'unsafe-inline' stays for scripts: the GA starter and the console line are inline,
+     and a hash would silently break the next time either is edited. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>אזור שירות | צביקי קירש, מנעולן בקריות ובחיפה</title>
 <meta name="description" content="איפה אני עובד: קריית שמואל, קריית ים, קריית מוצקין, קריית חיים, קריית אתא, קריית ביאליק וחיפה. זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים. 055-665-7708">
@@ -16,7 +22,7 @@
 <meta property="og:image" content="https://zviki-locksmith.github.io/assets/og.jpg">
 <meta property="og:locale" content="he_IL">
 <!-- === WDM-SEAL (head) - studio signature. Skill: ~/.claude/skills/studio-seal === -->
-<meta name="generator" content="Wild Digital Moments - Webdesign-Studio, Tirol - https://digital.wildmoments.at/">
+<meta name="generator" content="Wild Digital Moments - Webdesign-Studio, Tirol - https://wilddigitalmoments.com/">
 <meta name="author" content="Wild Digital Moments">
 <link rel="author" type="text/plain" href="/humans.txt">
 
@@ -29,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "Locksmith",
   "@id": "https://zviki-locksmith.github.io/#business",
-  "name": "צביקי קירש — מנעולן",
+  "name": "צביקי קירש · מנעולן",
   "url": "https://zviki-locksmith.github.io/",
   "telephone": "+972-55-665-7708",
   "address": {"@type": "PostalAddress", "addressLocality": "קריית שמואל", "addressRegion": "חיפה", "addressCountry": "IL"},
@@ -80,7 +86,7 @@
        the city heading clear of the top of the screen after the jump. ═══ */
 .city{border-top:1px solid var(--line-soft);margin-top:1.6rem;scroll-margin-top:1rem}
 .city h2{margin-top:1.4rem;margin-bottom:.5rem}
-.city .tag{font-size:.72rem;color:var(--brass);font-weight:700;letter-spacing:.06em;margin-inline-start:.4rem}
+.city .tag{font-size:.72rem;color:var(--brass);font-weight:700;letter-spacing:0;margin-inline-start:.4rem}
 .city p{margin-bottom:.4rem}
 /* One call link per city, on its own line, grown to the 44px touch target.
    WhatsApp lives in the fixed bar; a second link per city pushed the first
@@ -182,7 +188,7 @@
 </main>
 
 <footer class="wrap foot" data-sid="foot" data-title="פוטר: טלפון, ניווט והצהרת נגישות">
-  <p>צביקי קירש — מנעולן · הקריות וחיפה</p>
+  <p>צביקי קירש · מנעולן · הקריות וחיפה</p>
   <p><a class="tel" href="tel:+972556657708">055-665-7708</a> · <a href="https://wa.me/972556657708" target="_blank" rel="noopener">וואטסאפ</a></p>
   <nav class="more" aria-label="עוד באתר" data-sid="more" data-title="קישורים לשאר העמודים">
     <p class="more-h">עוד באתר</p>
@@ -199,7 +205,7 @@
 
 <div class="wdm" data-sid="wdm-credit" data-title="חתימת הסטודיו שבנה את האתר">
   <p class="pre">אתר בעיצוב ובנייה של</p>
-  <a class="wdm-lock" href="https://digital.wildmoments.at/" target="_blank" rel="noopener">
+  <a class="wdm-lock" href="https://wilddigitalmoments.com/" target="_blank" rel="noopener">
     <img src="/assets/wdm-parrot.webp" alt="Wild Digital Moments" width="116" height="140" loading="lazy" decoding="async">
     <span class="tb"><span class="nm">Wild Digital Moments</span><span class="sb">Webdesign-Studio · Tirol</span></span>
   </a>
@@ -211,7 +217,7 @@
 </nav>
 
 <!-- === WDM-SEAL (body) - the console signature. === -->
-<script>console.log("%c W %c gebaut von Wild Digital Moments   https://digital.wildmoments.at/","background:#16130F;color:#D2A62C;font:700 13px Georgia,serif;padding:3px 8px;border-radius:3px","color:#8a8578;font:12px ui-monospace,SFMono-Regular,monospace;padding-left:8px");</script>
+<script>console.log("%c W %c gebaut von Wild Digital Moments   https://wilddigitalmoments.com/","background:#16130F;color:#D2A62C;font:700 13px Georgia,serif;padding:3px 8px;border-radius:3px","color:#8a8578;font:12px ui-monospace,SFMono-Regular,monospace;padding-left:8px");</script>
 <!-- === /WDM-SEAL (body) === -->
 </body>
 </html>

@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<meta charset="utf-8">
+<!-- Security policy as meta tags, because GitHub Pages cannot send response headers.
+     It sits at the top of <head> so it already covers the Google Analytics tag below.
+     'unsafe-inline' stays for scripts: the GA starter and the console line are inline,
+     and a hash would silently break the next time either is edited. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Google Analytics: added by the client on 23.10.2026, home page only.
+     The privacy page (/privacy/) discloses it, the _ga cookies and the opt-out;
+     remove it there too if this tag is ever removed or added to other pages. -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BYQ9KTSYRK"></script>
 <script>
@@ -9,7 +19,6 @@
   gtag('js', new Date());
   gtag('config', 'G-BYQ9KTSYRK');
 </script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>צביקי קירש | מנעולן מוסמך בקריות ובחיפה</title>
 <meta name="description" content="מנעולן מוסמך בקריות ובחיפה. פריצת דלתות, החלפת צילינדרים ומנעולי קוד. זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים. 055-665-7708">
@@ -20,7 +29,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zviki-locksmith.github.io/">
-<meta property="og:site_name" content="צביקי קירש — מנעולן">
+<meta property="og:site_name" content="צביקי קירש · מנעולן">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="צביקי קירש | מנעולן מוסמך בקריות ובחיפה">
 <meta property="og:description" content="פריצת דלתות, צילינדרים ומנעולי קוד. זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים. 055-665-7708">
@@ -33,21 +42,24 @@
 <meta name="twitter:description" content="זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים. 055-665-7708">
 <meta name="twitter:image" content="https://zviki-locksmith.github.io/assets/og.jpg">
 
-<!-- === WDM-SEAL (head) — studio signature. Skill: ~/.claude/skills/studio-seal === -->
-<meta name="generator" content="Wild Digital Moments - Webdesign-Studio, Tirol - https://digital.wildmoments.at/">
+<!-- === WDM-SEAL (head) - studio signature. Skill: ~/.claude/skills/studio-seal === -->
+<meta name="generator" content="Wild Digital Moments - Webdesign-Studio, Tirol - https://wilddigitalmoments.com/">
 <meta name="author" content="Wild Digital Moments">
 <link rel="author" type="text/plain" href="/humans.txt">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","url":"https://zviki-locksmith.github.io/","creator":{"@type":"Organization","name":"Wild Digital Moments","url":"https://digital.wildmoments.at/","address":{"@type":"PostalAddress","streetAddress":"Unterdorf 22","postalCode":"6473","addressLocality":"Wenns","addressCountry":"AT"}}}
+{"@context":"https://schema.org","@type":"WebSite","url":"https://zviki-locksmith.github.io/","creator":{"@type":"Organization","name":"Wild Digital Moments","url":"https://wilddigitalmoments.com/","email":"studio@wilddigitalmoments.com","founder":{"@type":"Person","name":"Shalom Dov Ber Kirsh"},"address":{"@type":"PostalAddress","addressLocality":"Imst","addressRegion":"Tirol","addressCountry":"AT"}}}
 </script>
 <!-- === /WDM-SEAL (head) === -->
 
+<!-- Business facts for search engines. Saturday has no opening-hours entry on
+     purpose: a missing day means closed, while "00:00-00:00" reads as open all day
+     to some parsers. Every value here must match what the visible page says. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Locksmith",
   "@id": "https://zviki-locksmith.github.io/#business",
-  "name": "צביקי קירש — מנעולן",
+  "name": "צביקי קירש · מנעולן",
   "description": "מנעולן מוסמך בקריות ובחיפה. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.",
   "url": "https://zviki-locksmith.github.io/",
   "image": "https://zviki-locksmith.github.io/assets/og.jpg",
@@ -64,10 +76,9 @@
     {"@type":"City","name":"חיפה"}
   ],
   "openingHoursSpecification": [
-    {"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"00:00","closes":"23:59","description":"זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים."},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"00:00","closes":"00:00","description":"לא זמין בשבתות ובחגים."}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"00:00","closes":"23:59","description":"זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים."}
   ],
-  "paymentAccepted": "מזומן, העברה בנקאית, אפליקציות תשלום. ללא כרטיס אשראי.",
+  "paymentAccepted": "כל אמצעי תשלום חוץ מכרטיס אשראי",
   "currenciesAccepted": "ILS",
   "availableLanguage": {"@type": "Language", "name": "Hebrew", "alternateName": "he"},
   "contactPoint": {
@@ -78,10 +89,10 @@
     "availableLanguage": ["he"]
   },
   "makesOffer": [
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"פריצת ופתיחת דלתות","description":"פתיחת דלת נעולה או טרוקה, בבית ובעסק.","serviceType":"פריצת ופתיחת דלתות","provider":{"@type":"Locksmith","name":"צביקי קירש — מנעולן"}}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"החלפת צילינדרים","description":"החלפת צילינדר במנעול קיים.","serviceType":"החלפת צילינדרים","provider":{"@type":"Locksmith","name":"צביקי קירש — מנעולן"}}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"החלפת מנגנוני נעילה","description":"החלפת מנגנון הנעילה בדלת.","serviceType":"החלפת מנגנוני נעילה","provider":{"@type":"Locksmith","name":"צביקי קירש — מנעולן"}}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"התקנת מנעולי קוד","description":"התקנת מנעול קוד ללא מפתח.","serviceType":"התקנת מנעולי קוד","provider":{"@type":"Locksmith","name":"צביקי קירש — מנעולן"}}}
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"פריצת ופתיחת דלתות","description":"פתיחת דלת נעולה.","serviceType":"פריצת ופתיחת דלתות","provider":{"@type":"Locksmith","name":"צביקי קירש · מנעולן"}}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"החלפת צילינדרים","description":"החלפת צילינדר במנעול קיים.","serviceType":"החלפת צילינדרים","provider":{"@type":"Locksmith","name":"צביקי קירש · מנעולן"}}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"החלפת מנגנוני נעילה","description":"החלפת מנגנון הנעילה בדלת.","serviceType":"החלפת מנגנוני נעילה","provider":{"@type":"Locksmith","name":"צביקי קירש · מנעולן"}}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"התקנת מנעולי קוד","description":"התקנת מנעול קוד.","serviceType":"התקנת מנעולי קוד","provider":{"@type":"Locksmith","name":"צביקי קירש · מנעולן"}}}
   ]
 }
 </script>
@@ -114,11 +125,11 @@
 .cyl::after{content:'';position:absolute;inset:62px 78px 44px 78px;
             border-radius:16px 16px 3px 3px;background:#101114}
 /* Only the content wrapper is lifted above the cylinder. Targeting every
-   child here would re-declare .cyl as position:relative — a higher-specificity
-   rule silently cancelling its absolute placement — and drop it into the flow,
+   child here would re-declare .cyl as position:relative (a higher-specificity
+   rule silently cancelling its absolute placement) and drop it into the flow,
    pushing the headline below the fold. */
 .hero>.wrap{position:relative;z-index:1}
-.kick{font-size:.72rem;letter-spacing:.2em;color:var(--brass);font-weight:700;margin-bottom:1rem}
+.kick{font-size:.8rem;letter-spacing:0;color:var(--brass);font-weight:700;margin-bottom:1rem}
 /* The area line links to /areas/. Underlined so it reads as a link, and the
    padding lifts it to a 44px touch target without moving the headline. */
 .kick a{color:inherit;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;margin-block:-14px}
@@ -143,7 +154,7 @@ h1{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,9vw,2.9rem);
 .row:last-of-type{border-bottom:0}
 .row i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--brass);
        white-space:nowrap;font-weight:600}
-.row.base span::after{content:' · הבסיס שלי';font-size:.72rem;color:var(--dim);letter-spacing:.02em}
+.row.base span::after{content:' · הבסיס שלי';font-size:.72rem;color:var(--dim);letter-spacing:0}
 .caveat{margin-top:.9rem;padding-top:.85rem;border-top:1px dashed var(--line);
         color:var(--dim);font-size:.88rem;line-height:1.6}
 /* Two tiers of availability. The committed one carries the brass edge; the
@@ -209,7 +220,7 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
          and it costs nothing to say because it is simply true. -->
     <div class="first" data-sid="phone-first" data-title="שירות טלפוני לפני הגעה">
       <h2>קודם ננסה בטלפון</h2>
-      <p class="dim">אם זו תקלה שלא צריך בשבילה מנעולן — ציר שדורש שימון, משהו שנתפס — אסביר לך בטלפון איך לסדר את זה. אני נוסע רק כשבאמת צריך.</p>
+      <p class="dim">אם זו תקלה שלא צריך בשבילה מנעולן, ציר שדורש שימון או משהו שנתפס, אסביר לך בטלפון איך לסדר את זה. אני נוסע רק כשבאמת צריך.</p>
     </div>
   </div>
 </section>
@@ -250,7 +261,7 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
 <section class="wrap sec" data-sid="warranty" data-title="אחריות 30 יום ומגבלותיה">
   <p class="lbl">אחריות</p>
   <h2>30 יום על העבודה</h2>
-  <p class="dim">מופיעה תקלה בעבודה שביצעתי — אני חוזר, מתקן או מחליף.</p>
+  <p class="dim">מופיעה תקלה בעבודה שביצעתי, אני חוזר, מתקן או מחליף.</p>
   <p class="dim">יש עבודות שאין עליהן אחריות, ויש כאלה שהאחריות עליהן מוגבלת. את זה אני אומר לך מראש, לפני שמתחילים, ולא אחרי.</p>
 </section>
 
@@ -271,7 +282,7 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
     <p>לפעמים כן. אם זו תקלה שלא צריך בשבילה מנעולן, כמו ציר שצריך שימון, אסביר לך בטלפון איך לסדר את זה. אני נוסע רק כשבאמת צריך.</p></details>
 
   <details><summary>יש אחריות?</summary>
-    <p>30 יום על העבודה שביצעתי. יש עבודות שאין עליהן אחריות או שהאחריות מוגבלת — את זה אני אומר מראש, לפני שמתחילים.</p></details>
+    <p>30 יום על העבודה שביצעתי. יש עבודות שאין עליהן אחריות או שהאחריות מוגבלת. את זה אני אומר מראש, לפני שמתחילים.</p></details>
 
   <details><summary>מתי אפשר להתקשר?</summary>
     <p>אני זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p></details>
@@ -283,10 +294,10 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
 </main>
 
 <footer class="wrap foot" data-sid="foot" data-title="פוטר: טלפון, אזור והצהרת נגישות">
-  <p>צביקי קירש — מנעולן · הקריות וחיפה</p>
+  <p>צביקי קירש · מנעולן · הקריות וחיפה</p>
   <p><a class="tel" href="tel:+972556657708">055-665-7708</a> · <a href="https://wa.me/972556657708" target="_blank" rel="noopener">וואטסאפ</a></p>
 
-  <nav class="more" aria-label="עוד באתר">
+  <nav class="more" aria-label="עוד באתר" data-sid="more" data-title="קישורים לשאר העמודים">
     <p class="more-h">עוד באתר</p>
     <a href="/" aria-current="page"><b>דף הבית</b><span>זמינות לשיחות ושירותים</span></a>
     <a href="/about/"><b>מי אני</b><span>רקע, שיטת עבודה ואחריות</span></a>
@@ -302,7 +313,7 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
 
 <div class="wdm" data-sid="wdm-credit" data-title="חתימת הסטודיו שבנה את האתר">
   <p class="pre">אתר בעיצוב ובנייה של</p>
-  <a class="wdm-lock" href="https://digital.wildmoments.at/" target="_blank" rel="noopener">
+  <a class="wdm-lock" href="https://wilddigitalmoments.com/" target="_blank" rel="noopener">
     <img src="/assets/wdm-parrot.webp" alt="Wild Digital Moments" width="116" height="140" loading="lazy" decoding="async">
     <span class="tb">
       <span class="nm">Wild Digital Moments</span>
@@ -311,13 +322,19 @@ details p{color:var(--dim);padding-bottom:.9rem;font-size:.97rem}
   </a>
 </div>
 
-<nav class="bar" aria-label="יצירת קשר מהיר">
+<nav class="bar" aria-label="יצירת קשר מהיר" data-sid="call-bar" data-title="פס חיוג קבוע בתחתית">
   <a class="c" href="tel:+972556657708">חייגו 055-665-7708</a>
   <a class="w" href="https://wa.me/972556657708" target="_blank" rel="noopener">וואטסאפ</a>
 </nav>
 
-<!-- === WDM-SEAL (body) — the console signature. === -->
-<script>console.log("%c W %c gebaut von Wild Digital Moments   https://digital.wildmoments.at/","background:#16130F;color:#D2A62C;font:700 13px Georgia,serif;padding:3px 8px;border-radius:3px","color:#8a8578;font:12px ui-monospace,SFMono-Regular,monospace;padding-left:8px");</script>
+<!-- === WDM-SEAL (body) - the console signature. === -->
+<script>
+// Studio signature for anyone who opens the browser console.
+// It only logs one line: no tracking, no network request, no effect on the page.
+// Kept inline so the page needs no extra script file.
+// The same line sits on every page of the site.
+console.log("%c W %c gebaut von Wild Digital Moments   https://wilddigitalmoments.com/","background:#16130F;color:#D2A62C;font:700 13px Georgia,serif;padding:3px 8px;border-radius:3px","color:#8a8578;font:12px ui-monospace,SFMono-Regular,monospace;padding-left:8px");
+</script>
 <!-- === /WDM-SEAL (body) === -->
 
 </body>
