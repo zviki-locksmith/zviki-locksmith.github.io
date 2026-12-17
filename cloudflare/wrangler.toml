@@ -1,0 +1,11 @@
+# Example only. The README's main path is a dashboard paste, no wrangler needed.
+# Use this if you prefer `npx wrangler deploy` from the cloudflare/ folder.
+# Replace example.co.il with the real domain in both route lines.
+name = "zviki-markdown"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "example.co.il/*", zone_name = "example.co.il" },
+  { pattern = "www.example.co.il/*", zone_name = "example.co.il" },
+]
