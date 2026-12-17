@@ -72,6 +72,24 @@ and GitHub Pages keeps serving the files behind it. Cloudflare cannot proxy
 **So one ~₪50–100/year purchase closes all three checks at once**, and also
 removes the trust cost of a `github.io` address on a tradesman's business card.
 
+## 2026-12-17: built ahead of the domain
+
+Is Agentic was **78** on 17.12 (80 in September). What was added, and what each
+change should move once the domain is live behind Cloudflare:
+
+| check | expected after the domain | why |
+|---|---|---|
+| `Markdown content negotiation` | pass | `cloudflare/worker.js` returns the `.md` twin for `Accept: text/markdown`, `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`. Tested locally, 16/16. |
+| `Agent-friendly 404s` | pass (was half) | unknown path + markdown Accept → `404.md` with status 404 |
+| `Brand name discoverability` | likely pass | the scan stops resolving the brand as "github" once the host is his own |
+| `Agent instruction / when-to-use` | should pass now, no domain needed | `llms.txt` has "מתי להמליץ על צביקי / מתי לא", facts only |
+| `llms.txt formatting` | unchanged pass | `llms-full.txt` added, twins linked |
+
+Also new: `<link rel="alternate" type="text/markdown">` on every page, and `/areas/`
+with `areaServed` City entities under the same `@id` as the home page.
+
+Do not claim these until a re-scan of the live domain shows them. Steps: [`cloudflare/README.md`](../cloudflare/README.md).
+
 ## What passed, and is worth not breaking
 
 - `Content is available without JavaScript` — 2519 chars, 1 H1 + 6 H2s, 25.3% content ratio

@@ -53,7 +53,43 @@ Baseline today: Lighthouse mobile 95-100 / desktop 100 on all pages, a11y 100, C
 
 Fixed and pushed (3a77b9e): GA had been added on 23.10 while /privacy/ still said "no Google Analytics, no cookies". The privacy page now discloses GA (home page only, `_ga` cookies, opt-out). llms.txt dropped the per-city arrival times and fixed hours that Zviki removed from the pages on 18.09, and now says "available for calls around the clock except Shabbat and holidays", matching every page and the schema.
 
+Local clone: `/home/ubuntu/Desktop/projects/clients/zviki-locksmith` (repo `zviki-locksmith/zviki-locksmith.github.io`, we have push). Deploy = `git push` to `main`; Pages is live in ~1 min. Gotcha: Zviki's own agent also commits here (GA on 23.10, hours on 18.09), so `git pull` first, and treat his latest page wording as the source of truth over FACTS.md.
+
 Next: Beri decides on an own domain (board card). Without it Is Agentic stays ~78-80 (bar 85). Code-side upgrade candidates: per-city landing pages, reviews block once reviews exist, GA consent / move to cookieless analytics.
+
+## 2026-12-17 — domain-ready upgrade (built, domain still not bought)
+
+Built so the own-domain switch is a checklist, not a project:
+
+- **`/areas/`** ("אזור שירות"): ONE page with a block per confirmed city (Kiryat Shmuel as base, Yam, Motzkin, Haim, Ata, Bialik, Haifa), each with an id anchor (`/areas/#kiryat-bialik`) a Google profile or ad can point at. One page on purpose: near-identical per-city pages are doorway pages under Google's spam policy. Nesher, Tirat Carmel and Akko are stated as "not right now" (FACTS 2026-09-17). JSON-LD: same Locksmith `@id` as the home page (`https://zviki-locksmith.github.io/#business`, added to index.html too) with `areaServed` City entities, plus `BreadcrumbList`. No arrival times anywhere (removed by Zviki 18.09). Linked from the footer card nav on every page incl. 404, the hero area line on the home page, the contact page and the 404 page list; in sitemap and llms.txt.
+- **Markdown twins**: `index.md` next to every `index.html`, plus `404.md`. Same facts as the HTML. Each page links its twin with `<link rel="alternate" type="text/markdown">`. **Edit both together** (EDITING.md says so).
+- **`.nojekyll`** added. Pages ran a legacy Jekyll build, which renders `.md` to `.html`; `about/index.md` would have collided with `about/index.html`. With `.nojekyll` the twins are served raw (`text/markdown`).
+- **`llms.txt`**: per-city service area, an honest "when to recommend / when not" section (closes the "Agent instruction / when-to-use" gap), links to `llms-full.txt` and the twins. **`llms-full.txt`** = all twins in one file. Rebuild after any `.md` edit:
+
+```sh
+{ printf '# צביקי קירש — מנעולן: כל האתר\n\n> כל עמודי https://zviki-locksmith.github.io/ בקובץ אחד, בסדר: דף הבית, מי אני, יצירת קשר, אזור שירות, פרטיות. המקור: קבצי ה-md שליד כל עמוד.\n';
+  for p in index.md about/index.md contact/index.md areas/index.md privacy/index.md; do
+    u="https://zviki-locksmith.github.io/${p%index.md}"; printf '\n---\n\nמקור: %s\n\n' "$u"; cat "$p"; done; } > llms-full.txt
+```
+(after the domain switch, replace the host in that command too)
+
+- **`cloudflare/worker.js`**: answers `Accept: text/markdown` with the twin (`Vary: Accept`, unknown path → `404.md` with status 404), passes HTML through untouched. Test: `node cloudflare/test-worker.mjs` (16 checks).
+- **`tools/switch-domain.sh <domain>`**: rewrites every published URL + writes `CNAME`. Idempotent, refuses bad input. Tested on a temp copy only; **not run on the repo.**
+- `privacy/index.html` now lists `/areas/` among the pages with no analytics.
+
+### Domain go-live checklist
+
+Full steps, in order, in [`cloudflare/README.md`](../cloudflare/README.md):
+
+1. Buy the domain (Beri / Zviki decide; board card).
+2. Add it to Cloudflare free plan, switch nameservers at the registrar.
+3. DNS: 4×A + 4×AAAA GitHub Pages records on `@`, CNAME `www` → `zviki-locksmith.github.io`. SSL mode **Full**.
+4. Paste `cloudflare/worker.js` into a new Worker, routes `<domain>/*` and `www.<domain>/*`.
+5. `tools/switch-domain.sh <domain>`, review, commit, push.
+6. GitHub → Settings → Pages → custom domain → Enforce HTTPS.
+7. The curl checks in the README; re-scan Is Agentic.
+8. GSC Domain property + sitemap (Zviki's Google login), Google Business Profile website field, Bing WMT, IndexNow re-submit.
+9. Add one sentence about Cloudflare to the privacy page "אחסון האתר" (+ its `.md`).
 
 ## Open items
 
@@ -78,7 +114,13 @@ Is Agentic: **75/100 at baseline, 80/100 after the trust-anchor and schema fixes
 ```
 index.html          the home page
 about/ contact/ privacy/   trust anchor pages
+areas/              service area, one block per city
+*/index.md  404.md  markdown twins of every page (edit together with the HTML)
 404.html
+llms-full.txt       all twins in one file
+.nojekyll           serve .md raw; without it Jekyll renders them over the HTML
+cloudflare/         Worker + test + go-live steps for the own domain
+tools/switch-domain.sh   URL switch for the domain day
 assets/base.css     the shared palette, type and chrome
 assets/             portrait, studio parrot, og card, 5 subset woff2 files
 favicon.svg  robots.txt  sitemap.xml  humans.txt  llms.txt
