@@ -8,8 +8,9 @@
 #
 # Idempotent: a second run finds nothing left to replace and changes nothing.
 # Touches only the files the site publishes. docs/ and the root README /
-# EDITING / INTERVIEW files are history and instructions, not the site, so
-# their old URLs stay as they were written.
+# EDITING / INTERVIEW / GO-LIVE files are history and instructions, not the site,
+# so their old URLs stay as they were written (GO-LIVE.md names the github.io
+# address on purpose, as the old address).
 set -euo pipefail
 
 OLD_HOST="zviki-locksmith.github.io"
@@ -52,7 +53,7 @@ mapfile -t FILES < <(
     find . -path ./.git -prune -o -path ./docs -prune -o -path ./cloudflare -prune \
            -o -path ./tools -prune -o -type f \( -name '*.html' -o -name '*.md' \) -print
     printf '%s\n' ./llms.txt ./llms-full.txt ./robots.txt ./sitemap.xml ./humans.txt
-  } | grep -v -E '^\./(README|EDITING|INTERVIEW)\.md$' | sort -u
+  } | grep -v -E '^\./(README|EDITING|INTERVIEW|GO-LIVE)\.md$' | sort -u
 )
 
 changed=0

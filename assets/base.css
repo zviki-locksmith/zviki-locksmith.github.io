@@ -10,12 +10,17 @@
    ═══════════════════════════════════════════════════════════════════ */
 @font-face{font-family:'Frank';src:url(/assets/fonts/fr-heb.woff2) format('woff2');
            font-weight:400 900;unicode-range:U+0590-05FF,U+200F,U+FB1D-FB4F;font-display:swap}
+/* The body font uses font-display:optional, not swap. With swap, the preloaded
+   file still often arrived after the first paint; the fallback Hebrew face is
+   wider, so lines re-wrapped when it swapped in and moved the page (CLS 0.023 on
+   /contact/). optional never swaps after paint: a slow first visit keeps the
+   fallback for that one page view, and every later view has the cached font. */
 @font-face{font-family:'Assistant';src:url(/assets/fonts/as-heb.woff2) format('woff2');
-           font-weight:300 700;unicode-range:U+0590-05FF,U+200F,U+FB1D-FB4F;font-display:swap}
+           font-weight:300 700;unicode-range:U+0590-05FF,U+200F,U+FB1D-FB4F;font-display:optional}
 /* Digits and punctuation live in their own 3KB file — the Hebrew subsets
    do not carry them, and the arrival table is nothing but numbers. */
 @font-face{font-family:'Assistant';src:url(/assets/fonts/as-num.woff2) format('woff2');
-           font-weight:300 700;unicode-range:U+0030-0039,U+002B,U+002C-002F,U+003A,U+0025,U+0028-0029,U+2013-2014,U+00B7,U+20AA;font-display:swap}
+           font-weight:300 700;unicode-range:U+0030-0039,U+002B,U+002C-002F,U+003A,U+0025,U+0028-0029,U+2013-2014,U+00B7,U+20AA;font-display:optional}
 /* The studio mark's own two faces, frozen to one instance and cut to the
    characters in the wordmark: 3KB for both. */
 @font-face{font-family:'WDM Archivo';src:url(/assets/fonts/wdm-archivo.woff2) format('woff2');font-display:swap}
@@ -79,6 +84,12 @@ p:last-child{margin-bottom:0}
 .top a.tel{font-variant-numeric:tabular-nums;color:var(--brass);font-weight:700;
            font-size:.97rem;white-space:nowrap;padding:.55rem .2rem;min-height:44px;
            display:flex;align-items:center}
+/* Language switch (Hebrew <-> English twin of the same page). Pushed to the end
+   of the header next to the phone; quiet, because the phone is the main action. */
+.top a.lang{margin-inline-start:auto;font-size:.85rem;color:var(--dim);font-weight:600;
+            min-height:44px;display:flex;align-items:center;padding-inline:.3rem;
+            text-decoration:underline;text-underline-offset:3px}
+.top a.lang:hover{color:var(--brass)}
 
 
 .cta{display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap}
@@ -156,3 +167,16 @@ p:last-child{margin-bottom:0}
   .cta .btn{flex:0 1 auto;padding-inline:1.6rem}
   .who img{width:124px;height:122px}
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LTR: the English pages under /en/ (dir="ltr"). Only what the
+   direction flips: the skip link corner and the footer card arrow.
+   Everything else above is direction-neutral or uses logical sides.
+   ═══════════════════════════════════════════════════════════════════ */
+[dir="ltr"] .skip{right:auto;left:1rem}
+[dir="ltr"] .more a::after{content:'→';left:auto;right:.9rem}
+/* keeps the current-page dot, which the arrow rule above would otherwise replace */
+[dir="ltr"] .more a[aria-current="page"]::after{content:'●'}
+/* "Call +972 55-665-7708" is longer than the Hebrew label and wrapped to two
+   lines in half of a 390px bar. One line, scaled down on narrow phones. */
+[dir="ltr"] .bar a{white-space:nowrap;font-size:clamp(.8rem,3.8vw,.92rem)}

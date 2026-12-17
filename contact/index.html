@@ -13,6 +13,10 @@
 <meta name="description" content="טלפון, וואטסאפ, זמינות לשיחות ואמצעי תשלום. 055-665-7708">
 <link rel="canonical" href="https://zviki-locksmith.github.io/contact/">
 <link rel="alternate" type="text/markdown" href="/contact/index.md">
+<!-- The English twin of this page. x-default is Hebrew: most visitors search in Hebrew. -->
+<link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/contact/">
+<link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/contact/">
+<link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/contact/">
 <meta name="theme-color" content="#131417">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -30,6 +34,10 @@
 <link rel="stylesheet" href="/assets/base.css">
 <style>
 .page{padding-block:clamp(1.6rem,6vw,2.6rem)}
+/* The main block fills at least the first screen, so the footer (its phone and
+   WhatsApp links repeat the big number and the fixed bar) starts below it. With the
+   language link added, the footer pushed the first screen past 8 tap targets at 1440px. */
+main.page{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)}
 .page h1{font-family:var(--disp);font-weight:900;font-size:clamp(1.7rem,6.5vw,2.2rem);
          line-height:1.18;margin-bottom:1rem;text-wrap:balance}
 .page h2{margin-top:1.9rem}
@@ -56,6 +64,7 @@
      the first screen past 8 tap targets at 1440px wide. -->
 <header class="wrap top" data-sid="top" data-title="כותרת עליונה: שם">
   <div><div class="nm"><a href="/">צביקי קירש</a></div><div class="sb">מנעולן מוסמך · הקריות וחיפה</div></div>
+  <a class="lang" href="/en/contact/" hreflang="en" lang="en">English</a>
 </header>
 
 <main id="main" class="wrap page" data-sid="main" data-title="תוכן העמוד">

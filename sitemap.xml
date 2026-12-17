@@ -1,31 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Each Hebrew page and its English twin under /en/ list each other as alternates (hreflang). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://zviki-locksmith.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://zviki-locksmith.github.io/about/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/about/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zviki-locksmith.github.io/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/contact/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zviki-locksmith.github.io/areas/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/areas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/areas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/areas/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zviki-locksmith.github.io/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/privacy/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://zviki-locksmith.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://zviki-locksmith.github.io/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/about/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zviki-locksmith.github.io/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/contact/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zviki-locksmith.github.io/en/areas/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/areas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/areas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/areas/"/>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zviki-locksmith.github.io/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://zviki-locksmith.github.io/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zviki-locksmith.github.io/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zviki-locksmith.github.io/privacy/"/>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

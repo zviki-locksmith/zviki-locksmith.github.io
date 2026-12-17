@@ -56,3 +56,11 @@
 - [מפת האתר](https://zviki-locksmith.github.io/sitemap.xml)
 - [כל האתר בקובץ טקסט אחד](https://zviki-locksmith.github.io/llms-full.txt)
 - לכל עמוד יש גרסת markdown באותה תיקייה: [index.md](https://zviki-locksmith.github.io/index.md), [about/index.md](https://zviki-locksmith.github.io/about/index.md), [contact/index.md](https://zviki-locksmith.github.io/contact/index.md), [areas/index.md](https://zviki-locksmith.github.io/areas/index.md), [privacy/index.md](https://zviki-locksmith.github.io/privacy/index.md)
+
+## English pages
+Every page also has an English version under /en/, with the same facts. Each has a markdown twin in the same folder.
+- [Home (English)](https://zviki-locksmith.github.io/en/): availability, services and FAQ. [index.md](https://zviki-locksmith.github.io/en/index.md)
+- [About me (English)](https://zviki-locksmith.github.io/en/about/): background, how he works and warranty. [index.md](https://zviki-locksmith.github.io/en/about/index.md)
+- [Contact (English)](https://zviki-locksmith.github.io/en/contact/): phone +972 55-665-7708 (in Israel 055-665-7708), WhatsApp and payment. [index.md](https://zviki-locksmith.github.io/en/contact/index.md)
+- [Service area (English)](https://zviki-locksmith.github.io/en/areas/): the cities he goes to and the ones he does not. [index.md](https://zviki-locksmith.github.io/en/areas/index.md)
+- [Privacy (English)](https://zviki-locksmith.github.io/en/privacy/): no form; Google Analytics on the Hebrew home page only, none on the English pages. [index.md](https://zviki-locksmith.github.io/en/privacy/index.md)

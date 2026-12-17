@@ -28,48 +28,54 @@
 <link rel="author" type="text/plain" href="/humans.txt">
 <link rel="stylesheet" href="/assets/base.css">
 <style>
-.page{padding-block:clamp(1.6rem,6vw,2.6rem)}
+/* ═══ 404 layout: same pattern as the studio's own 404. A calm kicker in the
+       trade's own words, the headline, one sentence, three ways out. The full
+       page list lives in the footer, below the first screen. ═══ */
+.page{padding-block:clamp(1.6rem,6vw,2.6rem);display:flex;flex-direction:column;
+      /* fills the first screen so the footer links start below it (first-screen
+         tap-target cap is 8) */
+      min-height:100vh;min-height:100svh}
 .page h1{font-family:var(--disp);font-weight:900;font-size:clamp(1.7rem,6.5vw,2.2rem);
          line-height:1.18;margin-bottom:1rem;text-wrap:balance}
-.page h2{margin-top:1.9rem}
-.page .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-           padding-block:.58rem;border-bottom:1px solid var(--line-soft);font-size:1.01rem}
-.page .row:last-of-type{border-bottom:0}
-.page .row i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--brass);
-             white-space:nowrap;font-weight:600}
-.page .row.base span::after{content:' · הבסיס שלי';font-size:.72rem;color:var(--dim)}
-.caveat{margin-top:.9rem;padding-top:.85rem;border-top:1px dashed var(--line);
+.kick{font-size:.8rem;color:var(--brass);font-weight:700;margin-bottom:1rem}
+.call{display:inline-flex;align-items:center;min-height:44px;margin-top:.9rem;
+      color:var(--brass);font-weight:700;font-variant-numeric:tabular-nums}
+/* One English line for visitors who reached a dead link from the English pages:
+   GitHub Pages serves this single 404 for every path. */
+.en{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line-soft);
+    color:var(--dim);font-size:.92rem}
+.en a{color:var(--brass);font-weight:600;text-decoration:underline;text-underline-offset:3px;
+      display:inline-flex;align-items:center;min-height:44px}
+/* For search engines and AI assistants: pushed to the bottom of the screen-tall block. */
+.caveat{margin-top:auto;padding-top:.85rem;border-top:1px dashed var(--line);
         color:var(--dim);font-size:.88rem;line-height:1.6}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--brass);font-weight:600;font-size:.92rem}
 .brass{color:var(--brass);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .top .nm a{color:inherit}
-
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
 
-<!-- Same header on every page: the name links home, the number is always one tap away. -->
-<header class="wrap top" data-sid="top" data-title="כותרת עליונה: שם וטלפון">
+<!-- Same header as every page, minus the phone: on this page the call link is one of
+     the three actions right below it, and the call bar is fixed at the bottom. -->
+<header class="wrap top" data-sid="top" data-title="כותרת עליונה: שם">
   <div><div class="nm"><a href="/">צביקי קירש</a></div><div class="sb">מנעולן מוסמך · הקריות וחיפה</div></div>
-  <a class="tel" href="tel:+972556657708" aria-label="חייגו לצביקי, 055-665-7708">055-665-7708</a>
 </header>
 
-<main id="main" class="wrap page" data-sid="main" data-title="תוכן העמוד">
+<main id="main" class="wrap page" data-sid="main" data-title="תוכן העמוד: העמוד לא נמצא">
+<p class="kick">404 · הדלת הזאת לא קיימת</p>
 <h1>העמוד הזה לא קיים</h1>
-<p>הגעת לכתובת שאין בה כלום. בדרך כלל זה קישור ישן או שגיאת הקלדה.</p>
-<p>ואם ננעלת בחוץ ואין לך זמן לחפש, פשוט תתקשר: <a class="brass" href="tel:+972556657708">055-665-7708</a>.</p>
-
-<h2>מה יש באתר</h2>
-<div class="row"><span><a class="brass" href="/">דף הבית</a></span><i>זמינות לשיחות ושירותים</i></div>
-<div class="row"><span><a class="brass" href="/about/">עליי</a></span><i>מי אני ואיך אני עובד</i></div>
-<div class="row"><span><a class="brass" href="/contact/">יצירת קשר</a></span><i>טלפון ותשלום</i></div>
-<div class="row"><span><a class="brass" href="/areas/">אזור שירות</a></span><i>הערים שאני מגיע אליהן</i></div>
-<div class="row"><span><a class="brass" href="/privacy/">פרטיות</a></span><i>מה האתר אוסף ומה לא</i></div>
+<p>הקישור ישן או שיש בו טעות הקלדה.</p>
+<!-- Three ways out, no more: home, the service area, and a call. -->
+<div class="cta" data-sid="ways-out" data-title="שלוש דרכים להמשיך">
+  <a class="btn btn-1" href="/">לדף הבית</a>
+  <a class="btn btn-2" href="/areas/">אזור שירות</a>
+</div>
+<a class="call" href="tel:+972556657708">או פשוט תתקשר: 055-665-7708</a>
+<p class="en" lang="en" dir="ltr" data-sid="en-note" data-title="שורה באנגלית">This page doesn't exist. <a href="/en/" hreflang="en">English home page</a></p>
 <!-- For search engines and AI assistants that land here on a dead link:
      the two files that list every page of the site. -->
-<p class="caveat">רשימת כל העמודים: <a class="brass" href="/sitemap.xml">מפת האתר</a> · <a class="brass" href="/llms.txt">סיכום האתר לעוזרי AI</a></p>
-<p style="margin-top:2.2rem"><a class="back" href="/">← חזרה לדף הבית</a></p>
+<p class="caveat" data-sid="agent-index" data-title="מפת האתר וסיכום לעוזרי AI">רשימת כל העמודים: <a class="brass" href="/sitemap.xml" data-group="agent-index">מפת האתר</a> · <a class="brass" href="/llms.txt" data-group="agent-index">סיכום האתר לעוזרי AI</a></p>
 </main>
 
 <footer class="wrap foot" data-sid="foot" data-title="פוטר: טלפון, ניווט והצהרת נגישות">
