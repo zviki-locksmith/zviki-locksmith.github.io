@@ -111,6 +111,8 @@
 }
 </script>
 
+<!-- Preload the Hebrew body font: the fallback-to-webfont swap re-wrapped lines and caused a small layout shift (CLS 0.02-0.04 on mobile). -->
+<link rel="preload" href="/assets/fonts/as-heb.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/base.css">
 <style>
 /* ── hero: the cylinder is drawn in CSS, so it costs no request and no
