@@ -47,6 +47,14 @@ No privacy policy is required because the page collects nothing. **Adding Google
 
 Full citations: the legal section of [`FACTS.md`](FACTS.md).
 
+## 2026-12-17 — upgrade round started
+
+Baseline today: Lighthouse mobile 95-100 / desktop 100 on all pages, a11y 100, CLS ≤0.04; Is Agentic **78** (was 80). Site not visible in web search for the Krayot queries (b144, d.co.il, midrag hold them).
+
+Fixed and pushed (3a77b9e): GA had been added on 23.10 while /privacy/ still said "no Google Analytics, no cookies". The privacy page now discloses GA (home page only, `_ga` cookies, opt-out). llms.txt dropped the per-city arrival times and fixed hours that Zviki removed from the pages on 18.09, and now says "available for calls around the clock except Shabbat and holidays", matching every page and the schema.
+
+Next: Beri decides on an own domain (board card). Without it Is Agentic stays ~78-80 (bar 85). Code-side upgrade candidates: per-city landing pages, reviews block once reviews exist, GA consent / move to cookieless analytics.
+
 ## Open items
 
 | item | note |
