@@ -48,7 +48,10 @@
   --wide:1180px;        /* desktop frame: header, footer, home grid, areas grid */
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;
+     /* Tab focus and end-aligned scrolls stop clear of the
+        fixed call bar (57px + the phone's home-indicator inset) */
+     scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 body{background:var(--ink);color:var(--bone);font-family:var(--sans);
      font-size:1.06rem;line-height:1.65;overflow-x:clip;
      /* room for the fixed call bar so the last section is never under it */
@@ -91,6 +94,45 @@ p:last-child{margin-bottom:0}
             min-height:44px;display:flex;align-items:center;padding-inline:.3rem;
             text-decoration:underline;text-underline-offset:3px}
 .top a.lang:hover{color:var(--brass)}
+/* On a phone the header phone number repeats the fixed call bar, which is always
+   on screen with the same number. Dropping it there makes room for the menu
+   without squeezing the name into three lines. */
+@media(max-width:559px){.top a.tel{display:none}}
+
+/* ── top menu ─────────────────────────────────────────────────────────
+   One button that opens the page list, so the first screen keeps eight
+   clickables or fewer. It uses the popover attribute: Esc, a tap outside
+   and focus returning to the button all come from the browser, no script.
+   Styled like the city chips on /areas/: hairline, 5px corners, brass mark. */
+.menu-btn{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .85rem;
+          background:none;border:1px solid var(--line);border-radius:5px;color:var(--bone);
+          font:600 .9rem/1 var(--sans);cursor:pointer;transition:border-color .2s ease}
+.menu-btn:hover,.menu-btn:has(+ .menu:popover-open){border-color:var(--brass)}
+/* two brass bars: the mark for "more pages" without an icon font */
+.menu-btn i{width:15px;height:9px;border-block:2px solid var(--brass)}
+/* 404 has no language link, so the button itself takes the push to the end */
+.top>div+.menu-btn{margin-inline-start:auto}
+.menu{position:fixed;inset:auto;top:calc(4.1rem + env(safe-area-inset-top,0px));
+      inset-inline-end:max(var(--gutter),calc((100% - var(--wide))/2 + var(--gutter)));
+      width:min(17rem,calc(100vw - 2 * var(--gutter)));margin:0;padding:.35rem 0;
+      background:var(--ink-2);color:var(--bone);border:1px solid var(--line);
+      box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:visible}
+/* the same short brass rule the panels use (.first, .no) */
+.menu::before{content:'';position:absolute;top:-1px;inset-inline-start:-1px;width:56px;
+              height:2px;background:var(--brass)}
+.menu::backdrop{background:rgba(10,10,12,.55)}
+.menu ul{list-style:none}
+.menu li+li{border-top:1px solid var(--line-soft)}
+.menu a{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem;
+        font-family:var(--disp);font-weight:700;font-size:1.12rem}
+.menu a:hover,.menu a:focus-visible{color:var(--brass)}
+.menu a:focus-visible{outline-offset:-3px}
+/* current page: quieter text and the brass dot the footer cards use */
+.menu a[aria-current="page"]{color:var(--dim);font-weight:600}
+.menu a[aria-current="page"]::after{content:'●';content:'●' / '';margin-inline-start:auto;font-size:.55rem;color:var(--brass)}
+/* Browsers without popover would show the list open in the header. Hide it
+   there; the same five pages are linked in the footer. */
+@supports not selector(:popover-open){.menu-btn,.menu{display:none}}
 
 
 .cta{display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap}

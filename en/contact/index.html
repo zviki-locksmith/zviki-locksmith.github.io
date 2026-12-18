@@ -55,8 +55,20 @@ main.page{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)}
 <!-- Same header as every page, minus the phone number: on this page the big number
      sits right below it and the call bar is fixed at the bottom. -->
 <header class="wrap top" data-sid="top" data-title="כותרת עליונה: שם ושפה">
-  <div><div class="nm"><a href="/en/">Zviki Kirsh</a></div><div class="sb">Certified locksmith · the Krayot and Haifa</div></div>
+  <div><div class="nm"><a href="/en/">Zviki Kirsh</a></div> <div class="sb">Certified locksmith · the Krayot and Haifa</div></div>
   <a class="lang" href="/contact/" hreflang="he" lang="he">עברית</a>
+  <!-- Top menu: one control, so the first screen stays at eight clickables or fewer.
+       The popover attribute gives Esc, click-outside and focus return with no script. -->
+  <button class="menu-btn" type="button" popovertarget="site-menu"><i aria-hidden="true"></i>Menu</button>
+  <nav id="site-menu" class="menu" popover aria-label="Main">
+    <ul>
+      <li><a href="/en/">Home</a></li>
+      <li><a href="/en/about/">About me</a></li>
+      <li><a href="/en/contact/" aria-current="page">Contact</a></li>
+      <li><a href="/en/areas/">Service area</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main id="main" class="wrap page" data-sid="main" data-title="תוכן העמוד">
@@ -80,14 +92,14 @@ main.page{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)}
 
 <footer class="wrap foot" data-sid="foot" data-title="פוטר: טלפון, ניווט והצהרת נגישות">
   <p>Zviki Kirsh · Locksmith · the Krayot and Haifa</p>
-  <p><a class="tel" href="tel:+972556657708">+972 55-665-7708</a> (in Israel: 055-665-7708) · <a href="https://wa.me/972556657708" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p><a class="tel" href="tel:+972556657708">+972 55-665-7708</a> (in Israel: 055-665-7708) <span style="white-space:nowrap">· <a href="https://wa.me/972556657708" target="_blank" rel="noopener">WhatsApp</a></span></p>
   <nav class="more" aria-label="More on this site" data-sid="more" data-title="קישורים לשאר העמודים">
     <p class="more-h">More on this site</p>
-    <a href="/en/"><b>Home</b><span>Availability and services</span></a>
-    <a href="/en/about/"><b>About me</b><span>Background, how I work and warranty</span></a>
-    <a href="/en/contact/" aria-current="page"><b>Contact</b><span>Phone, service area and payment</span></a>
-    <a href="/en/areas/"><b>Service area</b><span>The cities I go to</span></a>
-    <a href="/en/privacy/"><b>Privacy</b><span>What this site collects and what it doesn't</span></a>
+    <a href="/en/"><b>Home</b> <span>Availability and services</span></a>
+    <a href="/en/about/"><b>About me</b> <span>Background, how I work and warranty</span></a>
+    <a href="/en/contact/" aria-current="page"><b>Contact</b> <span>Phone, service area and payment</span></a>
+    <a href="/en/areas/"><b>Service area</b> <span>The cities I go to</span></a>
+    <a href="/en/privacy/"><b>Privacy</b> <span>What this site collects and what it doesn't</span></a>
   </nav>
   <div class="a11y" data-sid="a11y" data-title="הצהרת נגישות">
     <p><strong>Accessibility.</strong> This site was built to the Web Content Accessibility Guidelines at level AA: full keyboard navigation, standard colour contrast, alternative text for images and a correct heading structure. The business is exempt from the duty to make accessibility adjustments under regulation <bdi lang="he">35ו(ז)</bdi> of the Equal Rights for Persons with Disabilities Regulations, and these adjustments were made beyond what is required. Having any difficulty using the site? Call <a class="tel" href="tel:+972556657708">+972 55-665-7708</a> and I'll take care of it.</p>
@@ -98,7 +110,7 @@ main.page{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px)}
   <p class="pre">Website designed and built by</p>
   <a class="wdm-lock" href="https://wilddigitalmoments.com/" target="_blank" rel="noopener">
     <img src="/assets/wdm-parrot.webp" alt="Wild Digital Moments" width="116" height="140" loading="lazy" decoding="async">
-    <span class="tb"><span class="nm">Wild Digital Moments</span><span class="sb">Webdesign-Studio · Tirol</span></span>
+    <span class="tb"><span class="nm">Wild Digital Moments</span> <span class="sb">Webdesign-Studio · Tirol</span></span>
   </a>
 </div>
 

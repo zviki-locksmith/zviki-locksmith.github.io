@@ -93,7 +93,7 @@
        the city heading clear of the top of the screen after the jump. ═══ */
 .city{border-top:1px solid var(--line-soft);margin-top:1.6rem;scroll-margin-top:1rem}
 .city h2{margin-top:1.4rem;margin-bottom:.5rem}
-.city .tag{font-size:.72rem;color:var(--brass);font-weight:700;letter-spacing:0;margin-inline-start:.4rem}
+.city .tag{font-size:.72rem;color:var(--brass);font-weight:700;letter-spacing:0}
 .city p{margin-bottom:.4rem}
 /* One call link per city, on its own line, grown to the 44px touch target.
    WhatsApp lives in the fixed bar; a second link per city pushed the first
@@ -123,8 +123,20 @@
 <a class="skip" href="#main">דלג לתוכן</a>
 
 <header class="wrap top" data-sid="top" data-title="כותרת עליונה: שם וטלפון">
-  <div><div class="nm"><a href="/">צביקי קירש</a></div><div class="sb">מנעולן מוסמך · הקריות וחיפה</div></div>
+  <div><div class="nm"><a href="/">צביקי קירש</a></div> <div class="sb">מנעולן מוסמך · הקריות וחיפה</div></div>
   <a class="lang" href="/en/areas/" hreflang="en" lang="en">English</a>
+  <!-- Top menu: one control, so the first screen stays at eight clickables or fewer.
+       The popover attribute gives Esc, click-outside and focus return with no script. -->
+  <button class="menu-btn" type="button" popovertarget="site-menu"><i aria-hidden="true"></i>תפריט</button>
+  <nav id="site-menu" class="menu" popover aria-label="ניווט ראשי">
+    <ul>
+      <li><a href="/">דף הבית</a></li>
+      <li><a href="/about/">מי אני</a></li>
+      <li><a href="/contact/">יצירת קשר</a></li>
+      <li><a href="/areas/" aria-current="page">אזור שירות</a></li>
+      <li><a href="/privacy/">פרטיות</a></li>
+    </ul>
+  </nav>
   <a class="tel" href="tel:+972556657708" aria-label="חייגו לצביקי, 055-665-7708">055-665-7708</a>
 </header>
 
@@ -153,7 +165,7 @@
      the truth: he is one person with one service list. Nothing per city was
      invented to make the blocks look different. -->
 <section class="city" id="kiryat-shmuel" data-sid="kiryat-shmuel" data-title="קריית שמואל, הבסיס">
-  <h2>מנעולן בקריית שמואל<span class="tag">הבסיס שלי</span></h2>
+  <h2>מנעולן בקריית שמואל <span class="tag">הבסיס שלי</span></h2>
   <p>פה הבסיס שלי. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.</p>
   <p class="dim">זמין לשיחות בכל שעות היממה, חוץ משבתות וחגים.</p>
   <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">להתקשר 055-665-7708</a></p>
@@ -217,11 +229,11 @@
   <p><a class="tel" href="tel:+972556657708">055-665-7708</a> · <a href="https://wa.me/972556657708" target="_blank" rel="noopener">וואטסאפ</a></p>
   <nav class="more" aria-label="עוד באתר" data-sid="more" data-title="קישורים לשאר העמודים">
     <p class="more-h">עוד באתר</p>
-    <a href="/"><b>דף הבית</b><span>זמינות לשיחות ושירותים</span></a>
-    <a href="/about/"><b>מי אני</b><span>רקע, שיטת עבודה ואחריות</span></a>
-    <a href="/contact/"><b>יצירת קשר</b><span>טלפון, אזור שירות ותשלום</span></a>
-    <a href="/areas/" aria-current="page"><b>אזור שירות</b><span>הערים שאני מגיע אליהן</span></a>
-    <a href="/privacy/"><b>פרטיות</b><span>מה האתר אוסף ומה לא</span></a>
+    <a href="/"><b>דף הבית</b> <span>זמינות לשיחות ושירותים</span></a>
+    <a href="/about/"><b>מי אני</b> <span>רקע, שיטת עבודה ואחריות</span></a>
+    <a href="/contact/"><b>יצירת קשר</b> <span>טלפון, אזור שירות ותשלום</span></a>
+    <a href="/areas/" aria-current="page"><b>אזור שירות</b> <span>הערים שאני מגיע אליהן</span></a>
+    <a href="/privacy/"><b>פרטיות</b> <span>מה האתר אוסף ומה לא</span></a>
   </nav>
   <div class="a11y" data-sid="a11y" data-title="הצהרת נגישות">
     <p><strong>נגישות.</strong> האתר נבנה לפי הקווים המנחים לנגישות תכנים באינטרנט ברמה AA: ניווט מלא במקלדת, ניגודיות צבעים תקנית, טקסט חלופי לתמונות ומבנה כותרות תקין. העסק פטור מחובת ביצוע התאמות נגישות לפי תקנה 35ו(ז) לתקנות שוויון זכויות לאנשים עם מוגבלות, והתאמות אלה בוצעו מעבר לנדרש. נתקלת בקושי כלשהו בשימוש באתר? התקשר <a class="tel" href="tel:+972556657708">055-665-7708</a> ואטפל בזה.</p>
@@ -232,7 +244,7 @@
   <p class="pre">אתר בעיצוב ובנייה של</p>
   <a class="wdm-lock" href="https://wilddigitalmoments.com/" target="_blank" rel="noopener">
     <img src="/assets/wdm-parrot.webp" alt="Wild Digital Moments" width="116" height="140" loading="lazy" decoding="async">
-    <span class="tb"><span class="nm">Wild Digital Moments</span><span class="sb">Webdesign-Studio · Tirol</span></span>
+    <span class="tb"><span class="nm">Wild Digital Moments</span> <span class="sb">Webdesign-Studio · Tirol</span></span>
   </a>
 </div>
 

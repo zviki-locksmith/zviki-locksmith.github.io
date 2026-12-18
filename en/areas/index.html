@@ -71,7 +71,7 @@
 /* ═══ one block per city; the ids match the Hebrew page (/areas/#kiryat-bialik). ═══ */
 .city{border-top:1px solid var(--line-soft);margin-top:1.6rem;scroll-margin-top:1rem}
 .city h2{margin-top:1.4rem;margin-bottom:.5rem}
-.city .tag{font-size:.72rem;color:var(--brass);font-weight:700;margin-inline-start:.4rem}
+.city .tag{font-size:.72rem;color:var(--brass);font-weight:700}
 .city p{margin-bottom:.4rem}
 .go a{display:inline-flex;align-items:center;min-height:44px}
 .no{margin-top:1.8rem;scroll-margin-top:1rem}
@@ -98,8 +98,20 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="wrap top" data-sid="top" data-title="כותרת עליונה: שם, שפה וטלפון">
-  <div><div class="nm"><a href="/en/">Zviki Kirsh</a></div><div class="sb">Certified locksmith · the Krayot and Haifa</div></div>
+  <div><div class="nm"><a href="/en/">Zviki Kirsh</a></div> <div class="sb">Certified locksmith · the Krayot and Haifa</div></div>
   <a class="lang" href="/areas/" hreflang="he" lang="he">עברית</a>
+  <!-- Top menu: one control, so the first screen stays at eight clickables or fewer.
+       The popover attribute gives Esc, click-outside and focus return with no script. -->
+  <button class="menu-btn" type="button" popovertarget="site-menu"><i aria-hidden="true"></i>Menu</button>
+  <nav id="site-menu" class="menu" popover aria-label="Main">
+    <ul>
+      <li><a href="/en/">Home</a></li>
+      <li><a href="/en/about/">About me</a></li>
+      <li><a href="/en/contact/">Contact</a></li>
+      <li><a href="/en/areas/" aria-current="page">Service area</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+    </ul>
+  </nav>
   <a class="tel" href="tel:+972556657708" aria-label="Call Zviki, +972 55-665-7708">+972 55-665-7708</a>
 </header>
 
@@ -126,7 +138,7 @@
      the truth: he is one person with one service list. Nothing per city was
      invented to make the blocks look different. The ids match the Hebrew page. -->
 <section class="city" id="kiryat-shmuel" data-sid="kiryat-shmuel" data-title="קריית שמואל, הבסיס">
-  <h2>Locksmith in Kiryat Shmuel<span class="tag">My base</span></h2>
+  <h2>Locksmith in Kiryat Shmuel <span class="tag">My base</span></h2>
   <p>This is my base. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.</p>
   <p class="dim">Available for calls around the clock, except on Shabbat and holidays.</p>
   <p class="go"><a class="brass" href="tel:+972556657708" data-group="city-call">Call +972 55-665-7708</a></p>
@@ -185,11 +197,11 @@
   <p><a class="tel" href="tel:+972556657708">+972 55-665-7708</a> (in Israel: 055-665-7708) · <a href="https://wa.me/972556657708" target="_blank" rel="noopener">WhatsApp</a></p>
   <nav class="more" aria-label="More on this site" data-sid="more" data-title="קישורים לשאר העמודים">
     <p class="more-h">More on this site</p>
-    <a href="/en/"><b>Home</b><span>Availability and services</span></a>
-    <a href="/en/about/"><b>About me</b><span>Background, how I work and warranty</span></a>
-    <a href="/en/contact/"><b>Contact</b><span>Phone, service area and payment</span></a>
-    <a href="/en/areas/" aria-current="page"><b>Service area</b><span>The cities I go to</span></a>
-    <a href="/en/privacy/"><b>Privacy</b><span>What this site collects and what it doesn't</span></a>
+    <a href="/en/"><b>Home</b> <span>Availability and services</span></a>
+    <a href="/en/about/"><b>About me</b> <span>Background, how I work and warranty</span></a>
+    <a href="/en/contact/"><b>Contact</b> <span>Phone, service area and payment</span></a>
+    <a href="/en/areas/" aria-current="page"><b>Service area</b> <span>The cities I go to</span></a>
+    <a href="/en/privacy/"><b>Privacy</b> <span>What this site collects and what it doesn't</span></a>
   </nav>
   <div class="a11y" data-sid="a11y" data-title="הצהרת נגישות">
     <p><strong>Accessibility.</strong> This site was built to the Web Content Accessibility Guidelines at level AA: full keyboard navigation, standard colour contrast, alternative text for images and a correct heading structure. The business is exempt from the duty to make accessibility adjustments under regulation <bdi lang="he">35ו(ז)</bdi> of the Equal Rights for Persons with Disabilities Regulations, and these adjustments were made beyond what is required. Having any difficulty using the site? Call <a class="tel" href="tel:+972556657708">+972 55-665-7708</a> and I'll take care of it.</p>
@@ -200,7 +212,7 @@
   <p class="pre">Website designed and built by</p>
   <a class="wdm-lock" href="https://wilddigitalmoments.com/" target="_blank" rel="noopener">
     <img src="/assets/wdm-parrot.webp" alt="Wild Digital Moments" width="116" height="140" loading="lazy" decoding="async">
-    <span class="tb"><span class="nm">Wild Digital Moments</span><span class="sb">Webdesign-Studio · Tirol</span></span>
+    <span class="tb"><span class="nm">Wild Digital Moments</span> <span class="sb">Webdesign-Studio · Tirol</span></span>
   </a>
 </div>
 
