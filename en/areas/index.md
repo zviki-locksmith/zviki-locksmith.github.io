@@ -6,31 +6,31 @@ In every city below: opening locked doors, replacing cylinders, replacing lock m
 
 ## Locksmith in Kiryat Shmuel (my base)
 
-This is my base. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Shmuel, my base: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Yam
 
-I come out to Kiryat Yam. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Yam: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Motzkin
 
-I come out to Kiryat Motzkin. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Motzkin: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Haim
 
-I come out to Kiryat Haim. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Haim: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Ata
 
-I come out to Kiryat Ata. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Ata: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Bialik
 
-I come out to Kiryat Bialik. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Bialik: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Haifa
 
-I come out to Haifa. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Haifa: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Where I don't go right now
 

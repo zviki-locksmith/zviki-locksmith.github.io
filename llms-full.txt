@@ -138,31 +138,31 @@
 
 ## מנעולן בקריית שמואל (הבסיס שלי)
 
-פה הבסיס שלי. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+קריית שמואל, הבסיס שלי: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## מנעולן בקריית ים
 
-אני מגיע לקריית ים. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+קריית ים: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## מנעולן בקריית מוצקין
 
-אני מגיע לקריית מוצקין. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+קריית מוצקין: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## מנעולן בקריית חיים
 
-אני מגיע לקריית חיים. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+קריית חיים: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## מנעולן בקריית אתא
 
-אני מגיע לקריית אתא. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+קריית אתא: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## מנעולן בקריית ביאליק
 
-אני מגיע לקריית ביאליק. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+קריית ביאליק: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## מנעולן בחיפה
 
-אני מגיע לחיפה. פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
+חיפה: פריצת ופתיחת דלתות, החלפת צילינדרים, החלפת מנגנוני נעילה והתקנת מנעולי קוד.
 
 ## לאן אני לא מגיע כרגע
 
@@ -345,31 +345,31 @@ In every city below: opening locked doors, replacing cylinders, replacing lock m
 
 ## Locksmith in Kiryat Shmuel (my base)
 
-This is my base. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Shmuel, my base: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Yam
 
-I come out to Kiryat Yam. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Yam: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Motzkin
 
-I come out to Kiryat Motzkin. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Motzkin: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Haim
 
-I come out to Kiryat Haim. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Haim: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Ata
 
-I come out to Kiryat Ata. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Ata: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Kiryat Bialik
 
-I come out to Kiryat Bialik. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Kiryat Bialik: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Locksmith in Haifa
 
-I come out to Haifa. Opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
+Haifa: opening locked doors, replacing cylinders, replacing lock mechanisms and installing code locks.
 
 ## Where I don't go right now
 
